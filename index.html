@@ -355,7 +355,7 @@
     <div id="app"></div>
 
     <script>
-   const APP_VERSION = '20261230-v13';
+   const APP_VERSION = '20261230-v15';
 console.log('🚀 App version:', APP_VERSION);
 
 // FORCE VERSION CHECK IMMEDIATELY - before anything else loads
@@ -516,13 +516,15 @@ console.log('🚀 App version:', APP_VERSION);
 
         const isHall = view === 'thursday-hall' || view === 'saturday-hall';
         return {
-            title: `UTS: ${role.name}${event ? ' (' + event.name + ')' : ''}`,
+            title: `⭐ Under the Stars: ${role.name}${event ? ' (' + event.name + ')' : ''}`,
             start: start === null ? day(offset) : stamp(start),
             end: start === null ? day(offset + 1) : stamp(end),
             allDay: start === null,
             location: isHall && roleId !== 'laundry' ? 'Cliff Rd community hall, 45 Cliff Rd, Tauranga' : '',
-            details: 'Under the Stars volunteer shift.' + (isHall ? ' Long hair tied back. Closed toe shoes required.' : '') +
-                     ' If you can no longer make it, please take your name off the roster.',
+            details: ['Ngā mihi for signing up! We\'re so glad to have you on the team. 💚',
+                      isHall ? 'Please remember: long hair tied back and closed toe shoes.' : '',
+                      'Can\'t make it? No worries, just take your name off the roster and let Rose know (022 379 6371).',
+                      'See you there!'].filter(Boolean).join('\n\n'),
             uid: `${view}-${dateStr}-${roleId}@under-the-stars`
         };
     },
